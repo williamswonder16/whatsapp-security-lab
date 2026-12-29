@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Group Security Lab</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #0b141a;
+      color: #e9edef;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+    }
+
+    header {
+      background: #202c33;
+      padding: 25px;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      border-left: 5px solid #25d366;
+    }
+
+    h1 {
+      color: #25d366;
+      margin-bottom: 10px;
+    }
+
+    .notice {
+      background: #332b17;
+      color: #ffdb83;
+      padding: 14px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: #202c33;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #25d366;
+    }
+
+    .member {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px;
+      background: #2a3942;
+      margin: 8px 0;
+      border-radius: 8px;
+    }
+
+    button {
+      background: #25d366;
+      color: #071b11;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-weight: bold;
+      margin: 5px 5px 5px 0;
+    }
+
+    button.secondary {
+      background: #52636d;
+      color: white;
+    }
+
+    button.danger {
+      background: #e45b5b;
+      color: white;
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    #output {
+      background: #111b21;
+      padding: 15px;
+      border-radius: 8px;
+      min-height: 75px;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+    }
+
+    .small {
+      color: #aebac1;
+      font-size: 13px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <h1>WhatsApp Security Lab</h1>
+    <p>Interactive group permission simulator</p>
+  </header>
+
+  <div class="notice">
+    EDUCATIONAL SIMULATION ONLY — This project does not connect
+    to WhatsApp or access real accounts and groups.
+  </div>
+
+  <section class="card">
+    <h2>Simulated Group Members</h2>
+    <div id="members"></div>
+  </section>
+
+  <section class="card">
+    <h2>Group Security Controls</h2>
+
+    <p>Who can edit group information?</p>
+    <button onclick="setPermission('edit', 'admins')">Admins only</button>
+    <button class="secondary" onclick="setPermission('edit', 'everyone')">Everyone</button>
+
+    <p style="margin-top:15px">Who can add members?</p>
+    <button onclick="setPermission('add', 'admins')">Admins only</button>
+    <button class="secondary" onclick="setPermission('add', 'everyone')">Everyone</button>
+  </section>
+
+  <section class="card">
+    <h2>Security Test Console</h2>
+    <p>Select a simulation:</p>
+
+    <button onclick="testAction('edit')">Test Group Editing</button>
+    <button onclick="testAction('add')">Test Adding Members</button>
+    <button class="secondary" onclick="testAction('admin')">Test Admin Impersonation</button>
+    <button class="danger" onclick="resetLab()">Reset Lab</button>
+
+    <h3 style="margin:18px 0 10px">Test Results</h3>
+    <div id="output">Waiting for a security test...</div>
+    <p class="small">All results are generated locally in your browser.</p>
+  </section>
+
+</div>
+
+<script>
+  const members = [
+    { name: "You", role: "Admin", admin: true },
+    { name: "Alex", role: "Member", admin: false },
+    { name: "Jordan", role: "Member", admin: false },
+    { name: "Sam", role: "Admin", admin: true }
+  ];
+
+  let permissions = {
+    edit: "admins",
+    add: "admins"
+  };
+
+  const output = document.getElementById("output");
+
+  function showMembers() {
+    document.getElementById("members").innerHTML = members.map(m =>
+      `<div class="member">
+        <span>${m.name}</span>
+        <strong>${m.role}</strong>
+      </div>`
+    ).join("");
+  }
+
+  function setPermission(type, value) {
+    permissions[type] = value;
+    output.textContent =
+      `${type === "edit" ? "Group editing" : "Adding members"} permission set to: ${value}.`;
+  }
+
+  function testAction(type) {
+    if (type === "edit") {
+      output.textContent =
+        permissions.edit === "admins"
+        ? "SECURE: Ordinary members cannot edit group information."
+        : "WARNING: All members can edit group information.";
+    }
+
+    if (type === "add") {
+      output.textContent =
+        permissions.add === "admins"
+        ? "SECURE: Only administrators can add participants."
+        : "WARNING: All members can add participants.";
+    }
+
+    if (type === "admin") {
+      output.textContent =
+        "SIMULATION: An attacker sends a message pretending to be an admin. Verify identity through trusted channels before acting on unusual requests.";
+    }
+  }
+
+  function resetLab() {
+    permissions = { edit: "admins", add: "admins" };
+    output.textContent = "Lab reset. Default security settings restored.";
+    showMembers();
+  }
+
+  showMembers();
+</script>
+
+</body>
+</html>
