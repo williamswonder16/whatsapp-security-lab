@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Tests | WhatsApp Security Lab</title>
+<style>
+* { box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#0b141a; color:#e9edef; padding:20px; }
+main { max-width:750px; margin:auto; }
+header,.panel { background:#202c33; padding:22px; border-radius:12px; margin-bottom:18px; }
+h1,h2 { color:#25d366; margin-bottom:12px; }
+p { line-height:1.6; }
+button { background:#25d366; color:#071b11; border:0; padding:12px 15px; border-radius:7px; margin:6px 4px 6px 0; font-weight:bold; cursor:pointer; }
+#result { background:#111b21; border-radius:8px; padding:18px; margin-top:15px; line-height:1.6; }
+a { color:#25d366; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Security Test Centre</h1>
+<p>Learn to recognise suspicious WhatsApp group activity.</p>
+</header>
+
+<section class="panel">
+<h2>Scenario 1: Suspicious Admin Request</h2>
+<p>A person claiming to be an administrator asks members to send their WhatsApp verification codes.</p>
+<button onclick="show(1)">Analyse Scenario</button>
+</section>
+
+<section class="panel">
+<h2>Scenario 2: Unknown Invitation Link</h2>
+<p>A stranger shares an unfamiliar group invitation link and urges everyone to join immediately.</p>
+<button onclick="show(2)">Analyse Scenario</button>
+</section>
+
+<section class="panel">
+<h2>Scenario 3: Unexpected Admin Change</h2>
+<p>A member notices that the group's administrator list has changed unexpectedly.</p>
+<button onclick="show(3)">Analyse Scenario</button>
+</section>
+
+<section class="panel">
+<h2>Security Analysis</h2>
+<div id="result">Choose a scenario above to see its security analysis.</div>
+</section>
+
+<p><a href="index.html">← Back to Security Lab</a></p>
+</main>
+
+<script>
+function show(n) {
+const results = {
+1: "<strong>Risk: Account takeover attempt.</strong><br>Never share a WhatsApp registration code or two-step verification PIN. Verify unusual requests through another trusted channel.",
+2: "<strong>Risk: Suspicious invitation.</strong><br>Check who shared the link and whether the group is legitimate. Do not open unrelated websites or download files from strangers.",
+3: "<strong>Risk: Possible account compromise.</strong><br>Check the group participant and admin list. Contact the original admins through a trusted channel and secure any potentially compromised accounts."
+};
+document.getElementById("result").innerHTML = results[n];
+}
+</script>
+</body>
+</html>
